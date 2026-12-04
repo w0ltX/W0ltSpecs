@@ -1,0 +1,6 @@
+C:\Users\Çınar\Desktop\W0ltSpecs\bin\Debug\W0ltSpecs.exe
+C:\Users\Çınar\Desktop\W0ltSpecs\bin\Debug\W0ltSpecs.pdb
+C:\Users\Çınar\Desktop\W0ltSpecs\obj\Debug\W0ltSpecs.csproj.AssemblyReference.cache
+C:\Users\Çınar\Desktop\W0ltSpecs\obj\Debug\W0ltSpecs.csproj.CoreCompileInputs.cache
+C:\Users\Çınar\Desktop\W0ltSpecs\obj\Debug\W0ltSpecs.exe
+C:\Users\Çınar\Desktop\W0ltSpecs\obj\Debug\W0ltSpecs.pdb
