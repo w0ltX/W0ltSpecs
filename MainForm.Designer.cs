@@ -123,6 +123,7 @@ namespace W0ltSpecs
             // 
             // btnSettings
             // 
+            this.btnSettings.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnSettings.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(45)))), ((int)(((byte)(45)))), ((int)(((byte)(56)))));
             this.btnSettings.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnSettings.FlatAppearance.BorderSize = 0;
@@ -142,11 +143,11 @@ namespace W0ltSpecs
             this.lblFooterInfo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblFooterInfo.Font = new System.Drawing.Font("Segoe UI", 8.5F);
             this.lblFooterInfo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(113)))), ((int)(((byte)(113)))), ((int)(((byte)(122)))));
-            this.lblFooterInfo.Location = new System.Drawing.Point(476, 22);
+            this.lblFooterInfo.Location = new System.Drawing.Point(472, 22);
             this.lblFooterInfo.Name = "lblFooterInfo";
-            this.lblFooterInfo.Size = new System.Drawing.Size(180, 18);
+            this.lblFooterInfo.Size = new System.Drawing.Size(276, 18);
             this.lblFooterInfo.TabIndex = 0;
-            this.lblFooterInfo.Text = "SMART % Disk Sağlığı • DDR Tipi •";
+            this.lblFooterInfo.Text = "NVMe/SATA SMART • Detaylı Donanım";
             this.lblFooterInfo.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.lblFooterInfo.Click += new System.EventHandler(this.lblFooterInfo_Click);
             // 
