@@ -15,15 +15,23 @@ namespace W0ltSpecs
         Light
     }
 
+    public enum AppViewMode
+    {
+        List,
+        Grid
+    }
+
     public class AppSettings
     {
         public AppLanguage Language { get; set; }
         public AppTheme Theme { get; set; }
+        public AppViewMode ViewMode { get; set; }
 
         public AppSettings()
         {
             Language = AppLanguage.Turkish;
             Theme = AppTheme.Dark;
+            ViewMode = AppViewMode.List;
         }
 
         private static string GetSettingsPath()
@@ -59,6 +67,11 @@ namespace W0ltSpecs
                         AppTheme theme;
                         if (Enum.TryParse(v, true, out theme)) s.Theme = theme;
                     }
+                    else if (k == "ViewMode")
+                    {
+                        AppViewMode vm;
+                        if (Enum.TryParse(v, true, out vm)) s.ViewMode = vm;
+                    }
                 }
             }
             catch { }
@@ -73,7 +86,8 @@ namespace W0ltSpecs
                 File.WriteAllLines(path, new string[]
                 {
                     "Language=" + Language.ToString(),
-                    "Theme=" + Theme.ToString()
+                    "Theme=" + Theme.ToString(),
+                    "ViewMode=" + ViewMode.ToString()
                 });
             }
             catch { }

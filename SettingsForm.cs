@@ -10,11 +10,13 @@ namespace W0ltSpecs
         private bool _isUpdating;
         private ComboBox cmbLanguage;
         private ComboBox cmbTheme;
+        private ComboBox cmbViewMode;
         private Button btnSave;
         private Button btnCancel;
         private Label lblTitle;
         private Label lblLanguage;
         private Label lblTheme;
+        private Label lblViewMode;
 
         public AppSettings ResultSettings { get; private set; }
 
@@ -23,7 +25,8 @@ namespace W0ltSpecs
             _settings = new AppSettings
             {
                 Language = current != null ? current.Language : AppLanguage.Turkish,
-                Theme = current != null ? current.Theme : AppTheme.Dark
+                Theme = current != null ? current.Theme : AppTheme.Dark,
+                ViewMode = current != null ? current.ViewMode : AppViewMode.List
             };
             ResultSettings = _settings;
 
@@ -37,7 +40,7 @@ namespace W0ltSpecs
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.StartPosition = FormStartPosition.CenterParent;
-            this.ClientSize = new Size(360, 215);
+            this.ClientSize = new Size(375, 255);
             this.Font = new Font("Segoe UI", 9.5F);
 
             lblTitle = new Label
@@ -57,7 +60,7 @@ namespace W0ltSpecs
             cmbLanguage = new ComboBox
             {
                 Location = new Point(150, 56),
-                Size = new Size(188, 26),
+                Size = new Size(203, 26),
                 DropDownStyle = ComboBoxStyle.DropDownList
             };
             cmbLanguage.Items.AddRange(new object[] { "Türkçe", "English" });
@@ -79,7 +82,7 @@ namespace W0ltSpecs
             cmbTheme = new ComboBox
             {
                 Location = new Point(150, 96),
-                Size = new Size(188, 26),
+                Size = new Size(203, 26),
                 DropDownStyle = ComboBoxStyle.DropDownList
             };
             cmbTheme.Items.AddRange(new object[] { "Koyu (Dark)", "Açık (Light)" });
@@ -91,9 +94,31 @@ namespace W0ltSpecs
                 RefreshTextsAndTheme();
             };
 
+            lblViewMode = new Label
+            {
+                Location = new Point(20, 138),
+                Size = new Size(125, 24),
+                TextAlign = ContentAlignment.MiddleLeft
+            };
+
+            cmbViewMode = new ComboBox
+            {
+                Location = new Point(150, 136),
+                Size = new Size(203, 26),
+                DropDownStyle = ComboBoxStyle.DropDownList
+            };
+            cmbViewMode.Items.AddRange(new object[] { "Liste (Alt Alta)", "Kare Kare (Izgara)" });
+            cmbViewMode.SelectedIndex = _settings.ViewMode == AppViewMode.Grid ? 1 : 0;
+            cmbViewMode.SelectedIndexChanged += (s, e) =>
+            {
+                if (_isUpdating || cmbViewMode.SelectedIndex < 0) return;
+                _settings.ViewMode = cmbViewMode.SelectedIndex == 1 ? AppViewMode.Grid : AppViewMode.List;
+                RefreshTextsAndTheme();
+            };
+
             btnSave = new Button
             {
-                Location = new Point(148, 152),
+                Location = new Point(163, 194),
                 Size = new Size(92, 34),
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
@@ -110,7 +135,7 @@ namespace W0ltSpecs
 
             btnCancel = new Button
             {
-                Location = new Point(246, 152),
+                Location = new Point(261, 194),
                 Size = new Size(92, 34),
                 FlatStyle = FlatStyle.Flat,
                 Font = new Font("Segoe UI", 9F, FontStyle.Bold),
@@ -128,6 +153,8 @@ namespace W0ltSpecs
             this.Controls.Add(cmbLanguage);
             this.Controls.Add(lblTheme);
             this.Controls.Add(cmbTheme);
+            this.Controls.Add(lblViewMode);
+            this.Controls.Add(cmbViewMode);
             this.Controls.Add(btnSave);
             this.Controls.Add(btnCancel);
         }
@@ -139,17 +166,24 @@ namespace W0ltSpecs
             {
                 bool isTr = _settings.Language == AppLanguage.Turkish;
                 bool isDark = _settings.Theme == AppTheme.Dark;
+                bool isGrid = _settings.ViewMode == AppViewMode.Grid;
 
                 this.Text = isTr ? "W0ltSpecs — Ayarlar" : "W0ltSpecs — Settings";
                 lblTitle.Text = isTr ? "Ayarlar" : "Settings";
                 lblLanguage.Text = isTr ? "Dil:" : "Language:";
                 lblTheme.Text = isTr ? "Tema:" : "Theme:";
+                lblViewMode.Text = isTr ? "Görünüm:" : "View Mode:";
                 btnSave.Text = isTr ? "Kaydet" : "Save";
                 btnCancel.Text = isTr ? "İptal" : "Cancel";
 
                 cmbTheme.Items[0] = isTr ? "Koyu (Dark)" : "Dark";
                 cmbTheme.Items[1] = isTr ? "Açık (Light)" : "Light";
                 cmbTheme.SelectedIndex = isDark ? 0 : 1;
+
+                cmbViewMode.Items[0] = isTr ? "Liste (Alt Alta)" : "List (Vertical)";
+                cmbViewMode.Items[1] = isTr ? "Kare Kare (Izgara)" : "Grid (Tiles)";
+                cmbViewMode.SelectedIndex = isGrid ? 1 : 0;
+
                 cmbLanguage.SelectedIndex = isTr ? 0 : 1;
 
                 Color bg = isDark ? Color.FromArgb(24, 24, 30) : Color.FromArgb(248, 250, 252);
@@ -162,10 +196,13 @@ namespace W0ltSpecs
                 lblTitle.ForeColor = acc;
                 lblLanguage.ForeColor = fg;
                 lblTheme.ForeColor = fg;
+                lblViewMode.ForeColor = fg;
                 cmbLanguage.BackColor = inp;
                 cmbLanguage.ForeColor = fg;
                 cmbTheme.BackColor = inp;
                 cmbTheme.ForeColor = fg;
+                cmbViewMode.BackColor = inp;
+                cmbViewMode.ForeColor = fg;
                 btnSave.BackColor = Color.FromArgb(2, 132, 199);
                 btnSave.ForeColor = Color.White;
                 btnCancel.BackColor = canBg;
