@@ -244,6 +244,11 @@ namespace W0ltSpecs
                 case "broadcom": return "broadcom.com";
                 case "qualcomm": return "qualcomm.com";
                 case "mediatek": return "mediatek.com";
+                case "logitech": return "logitech.com";
+                case "razer": return "razer.com";
+                case "steelseries": return "steelseries.com";
+                case "creative": return "creative.com";
+                case "hyperx": return "hyperx.com";
                 default: return null;
             }
         }
@@ -334,6 +339,39 @@ namespace W0ltSpecs
                 if (info.Contains("asus")) return "asus";
                 if (info.Contains("msi")) return "msi";
                 return "net_generic";
+            }
+
+            if (category == "AUDIO")
+            {
+                if (info.Contains("realtek")) return "realtek";
+                if (info.Contains("nvidia")) return "nvidia";
+                if (info.Contains("amd") || info.Contains("radeon")) return "amd_radeon";
+                if (info.Contains("intel")) return "intel";
+                if (info.Contains("creative") || info.Contains("sound blaster")) return "creative";
+                if (info.Contains("logitech")) return "logitech";
+                if (info.Contains("razer")) return "razer";
+                if (info.Contains("steelseries")) return "steelseries";
+                if (info.Contains("hyperx")) return "hyperx";
+                if (info.Contains("corsair")) return "corsair";
+                return "win10";
+            }
+
+            if (category == "BATTERY")
+            {
+                if (info.Contains("asus") || info.Contains("rog") || info.Contains("tuf")) return "asus";
+                if (info.Contains("msi")) return "msi";
+                if (info.Contains("lenovo") || info.Contains("thinkpad") || info.Contains("legion")) return "lenovo";
+                if (info.Contains("hp") || info.Contains("omen") || info.Contains("victus")) return "hp";
+                if (info.Contains("dell") || info.Contains("alienware")) return "dell";
+                if (info.Contains("acer") || info.Contains("nitro") || info.Contains("predator")) return "acer";
+                if (info.Contains("monster")) return "monster";
+                if (info.Contains("apple") || info.Contains("mac")) return "apple";
+                return "win11";
+            }
+
+            if (category == "SECURITY")
+            {
+                return "win11";
             }
 
             return "pc_generic";
